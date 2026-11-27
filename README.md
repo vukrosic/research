@@ -24,6 +24,7 @@ Newest first. Date = the day the result was published.
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-11-27 | [Rules for How Language Models Forget Facts During Training](https://vukrosic.github.io/research/papers/rules-for-how-language-models-forget-facts.html) | [PDF](https://vukrosic.github.io/research/papers/rules-for-how-language-models-forget-facts.pdf) · [DOI](https://doi.org/10.5281/zenodo.24575889) · [code](https://github.com/vukrosic/training-law-finder) |
 | 2026-02-14 | Recursive Latent Reasoning by Topological Contraction | [PDF](https://github.com/vukrosic/latent-topological-contraction-reasoning/blob/main/paper.pdf) · [code](https://github.com/vukrosic/latent-topological-contraction-reasoning) |
 | 2025-12-02 | Auto-Selection between Linear and Full Attention Layers for Every Token | [PDF](https://github.com/vukrosic/linear-attention-research/blob/main/paper.pdf) · [code](https://github.com/vukrosic/linear-attention-research) |
 | 2025-11-30 | Analysis and Design of Novel Optimizers for Neural Networks | [PDF](https://github.com/vukrosic/analysis-of-optimizers/blob/main/paper.pdf) · [code](https://github.com/vukrosic/analysis-of-optimizers) |

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules for How Language Models Forget Facts During Training</title>
+<meta name="description" content="Seven rules and one formula for how a small language model forgets facts it stops seeing during training. Facts fade with the learning rate summed after them, not with the number of steps.">
+<meta name="citation_title" content="Rules for How Language Models Forget Facts During Training">
+<meta name="citation_author" content="Rosić, Vuk">
+<meta name="citation_author_orcid" content="0009-0001-3983-1579">
+<meta name="citation_publication_date" content="2026/11/27">
+<meta name="citation_online_date" content="2026/11/27">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_doi" content="10.5281/zenodo.24575889">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="language models; forgetting; learning rate schedule; Muon optimizer">
+<meta name="citation_abstract_html_url" content="https://vukrosic.github.io/research/papers/rules-for-how-language-models-forget-facts.html">
+<meta name="citation_pdf_url" content="https://vukrosic.github.io/research/papers/rules-for-how-language-models-forget-facts.pdf">
+<meta name="DC.title" content="Rules for How Language Models Forget Facts During Training">
+<meta name="DC.creator" content="Rosić, Vuk">
+<meta name="DC.date" content="2026-11-27">
+<meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.24575889">
+<link rel="canonical" href="https://vukrosic.github.io/research/papers/rules-for-how-language-models-forget-facts.html">
+<style>
+:root{--bg:#fbfbf9;--fg:#16181d;--muted:#5d6370;--line:#e3e3df;--link:#1f5fbf;--tag:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#e8e9ec;--muted:#9aa0ab;--line:#2a2e35;--link:#7fb0ff;--tag:#1e232b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:3rem 16px 4rem}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 .5rem;letter-spacing:-.01em}
+h2{font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.6rem;margin:2.2rem 0 1rem}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.by{color:var(--muted);margin:0 0 1.2rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+img{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
+.cap{color:var(--muted);font-size:15px}
+pre{background:var(--tag);padding:12px 14px;border-radius:4px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+footer{margin-top:3rem;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Rules for How Language Models Forget Facts During Training</h1>
+<p class="by">Vuk Rosić · Independent researcher · 27 November 2026</p>
+<nav class="links">
+<a href="rules-for-how-language-models-forget-facts.pdf">PDF</a>
+<a href="https://doi.org/10.5281/zenodo.24575889">DOI 10.5281/zenodo.24575889</a>
+<a href="https://zenodo.org/records/24575890">Zenodo</a>
+<a href="https://github.com/vukrosic/training-law-finder">Code and data</a>
+</nav>
+
+<h2>Abstract</h2>
+<p>We give seven rules for how a small language model forgets facts it stops seeing during training, each with a label for how sure we are. They come from 375 transformers (0.12M to 126M parameters) trained with Muon, with made-up facts shown in one window of each run. The main rule: facts fade with <i>S</i>, the learning rate summed over the steps after the facts, not with the number of steps. So lowering the learning rate after the facts keeps the most: a cosine schedule keeps 29% where a constant one keeps 2%. One formula, kept = 1/(1 + (<i>rS</i>)<sup><i>q</i></sup>), turns the rules into a prediction made before training. For model widths it never saw, it is off by 4.4 percentage points, and the error does not grow with model size across a 1,000-fold range. Its one test beyond that range, a 503M-parameter model, was committed before the result: 24.1% predicted, 24.2% measured. The runs, formula and code are public, so the ten constants can be refitted to larger models. Repeated facts and other optimizers are not tested.</p>
+
+<p><img src="rules-for-how-language-models-forget-facts-fig1.png" alt="Two panels. Left: share of facts kept against r times S for 375 runs, with the formula as a line. Right: measured against predicted share kept."></p>
+<p class="cap">Figure 1. One formula for all 375 runs. Each dot is one training run. (a) The share of facts kept at the end of training against <i>rS</i>; the line is the formula. (b) Measured against predicted, where each run is predicted by constants fitted without any run of its model width.</p>
+
+<h2>Cite</h2>
+<pre>@misc{rosic2026forgetting,
+  author    = {Rosi{\'c}, Vuk},
+  title     = {Rules for How Language Models Forget Facts During Training},
+  year      = {2026},
+  month     = nov,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24575889},
+  url       = {https://doi.org/10.5281/zenodo.24575889}
+}</pre>
+
+<footer><a href="../">Vuk Rosić — Research</a></footer>
+</main>
+</body>
+</html>
